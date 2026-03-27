@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Special Surprise ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rose: #ff4d88;
+      --text: #f8eefe;
+      --muted: #c8b6d9;
+      --border: rgba(255,255,255,0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 122, 168, 0.18), transparent 30%),
+        radial-gradient(circle at 80% 30%, rgba(197, 179, 255, 0.16), transparent 28%),
+        linear-gradient(160deg, #07040c, #120916 45%, #1c0d1d);
+      color: var(--text);
+      font-family: "Outfit", sans-serif;
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .stars,
+    .hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      box-shadow: 0 0 10px rgba(255,255,255,0.8);
+      animation: twinkle linear infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.4); }
+    }
+
+    .panel {
+      width: min(100%, 720px);
+      padding: 32px 24px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.2rem, 7vw, 4.3rem);
+      line-height: 0.95;
+      margin-bottom: 12px;
+    }
+
+    .soft-text {
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 34ch;
+      margin: 0 auto;
+    }
+
+    .lock-wrap {
+      width: 110px;
+      height: 130px;
+      margin: 22px auto 0;
+      transition: transform 500ms ease, filter 500ms ease;
+    }
+
+    .lock-wrap.glow {
+      filter: drop-shadow(0 0 22px rgba(255, 122, 168, 0.7));
+      transform: scale(1.08);
+    }
+
+    .lock-shackle {
+      width: 54px;
+      height: 52px;
+      border: 8px solid #ffd7e6;
+      border-bottom: 0;
+      border-radius: 34px 34px 0 0;
+      margin: 0 auto;
+      transition: transform 600ms ease;
+      transform-origin: bottom left;
+    }
+
+    .lock-body {
+      width: 110px;
+      height: 88px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #ffd0df, #ff8eb5);
+      position: relative;
+    }
+
+    .lock-hole {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(82, 19, 44, 0.6);
+      position: absolute;
+      left: 50%;
+      top: 28px;
+      transform: translateX(-50%);
+    }
+
+    .lock-hole::after {
+      content: "";
+      width: 8px;
+      height: 18px;
+      border-radius: 8px;
+      background: rgba(82, 19, 44, 0.6);
+      position: absolute;
+      left: 50%;
+      top: 12px;
+      transform: translateX(-50%);
+    }
+
+    .lock-wrap.open .lock-shackle {
+      transform: rotate(-35deg) translate(-10px, -10px);
+    }
+
+    .passcode-box {
+      margin-top: 22px;
+      display: grid;
+      gap: 14px;
+      place-items: center;
+    }
+
+    .passcode-input {
+      width: 180px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.08);
+      color: white;
+      text-align: center;
+      font-size: 1.4rem;
+      letter-spacing: 0.4em;
+      outline: none;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 26px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(180deg, #ff91ba, var(--rose));
+      color: white;
+      box-shadow: 0 0 24px rgba(255, 77, 136, 0.45);
+    }
+
+    .message {
+      min-height: 28px;
+      margin-top: 18px;
+      color: #ffd8e8;
+    }
+
+    .popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 300ms ease;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .popup.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .popup-card {
+      width: min(92vw, 420px);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 24px;
+      padding: 18px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      position: relative;
+      animation: popupIn 0.35s ease;
+    }
+
+    @keyframes popupIn {
+      from { transform: scale(0.88); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .popup-image {
+      width: 100%;
+      max-height: 68vh;
+      object-fit: cover;
+      border-radius: 18px;
+      display: block;
+    }
+
+    .popup-caption {
+      margin-top: 12px;
+      color: #ffe0ed;
+      line-height: 1.5;
+    }
+
+    .popup-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .small-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      background: rgba(255,255,255,0.12);
+      color: white;
+    }
+
+    .close-popup {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 50%;
+      background: #ff4d88;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+    }
+
+    .dot.active {
+      background: #ff9fc0;
+      box-shadow: 0 0 12px rgba(255, 159, 192, 0.7);
+    }
+
+    .ending {
+      display: none;
+      text-align: center;
+    }
+
+    .ending.show {
+      display: block;
+    }
+
+    .heart-float {
+      position: absolute;
+      bottom: -30px;
+      font-size: 22px;
+      animation: floatHeart 4s linear forwards;
+    }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-110vh) translateX(var(--drift)) scale(1.2); opacity: 0; }
+    }
+
+    @media (max-width: 640px) {
+      .panel {
+        padding: 24px 16px;
+      }
+
+      .passcode-input {
+        width: 160px;
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+  <div class="hearts-layer" id="heartsLayer"></div>
+
+  <main class="panel" id="mainPanel">
+    <div class="eyebrow">Passcode Lock</div>
+    <h2>Agar tum sach mei special ho…</h2>
+    <p class="soft-text">Toh isay unlock karo ❤️</p>
+
+    <div class="lock-wrap" id="lockWrap">
+      <div class="lock-shackle"></div>
+      <div class="lock-body">
+        <div class="lock-hole"></div>
+      </div>
+    </div>
+
+    <div class="passcode-box" id="lockSection">
+      <input type="password" maxlength="4" inputmode="numeric" class="passcode-input" id="passcodeInput" placeholder="••••" />
+      <button class="btn" id="unlockBtn">Unlock</button>
+    </div>
+
+    <p class="message" id="codeMessage"></p>
+
+    <div class="ending" id="endingMessage">
+      <div class="eyebrow">For You</div>
+      <h2>Heheh... yeh meri cutest memories thi ❤️</h2>
+      <p class="soft-text">Yeh surprise sirf tumhare liye tha.</p>
+    </div>
+  </main>
+
+  <div class="popup" id="photoPopup">
+    <div class="popup-card">
+      <button class="close-popup" id="closePopup">×</button>
+      <img src="./pic1.jpg" alt="Special pic" class="popup-image" id="popupImage" />
+      <p class="popup-caption" id="popupCaption">Heheh yeh meri pic hai 💖</p>
+      <div class="dots" id="popupDots"></div>
+      <div class="popup-controls">
+        <button class="small-btn" id="prevBtn">Prev</button>
+        <button class="small-btn" id="nextBtn">Next</button>
+        <button class="small-btn" id="doneBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PASSCODE = "1430";
+
+    const photos = [
+      { src: "./pic1.jpg", caption: "Heheh yeh meri pic hai 💖" },
+      { src: "./pic2.jpg", caption: "Aur yeh wali bhi... cute tha na? 😌" }
+    ];
+
+    const unlockBtn = document.getElementById("unlockBtn");
+    const passcodeInput = document.getElementById("passcodeInput");
+    const codeMessage = document.getElementById("codeMessage");
+    const lockWrap = document.getElementById("lockWrap");
+    const photoPopup = document.getElementById("photoPopup");
+    const popupImage = document.getElementById("popupImage");
+    const popupCaption = document.getElementById("popupCaption");
+    const popupDots = document.getElementById("popupDots");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const doneBtn = document.getElementById("doneBtn");
+    const closePopup = document.getElementById("closePopup");
+    const stars = document.getElementById("stars");
+    const heartsLayer = document.getElementById("heartsLayer");
+    const endingMessage = document.getElementById("endingMessage");
+    const lockSection = document.getElementById("lockSection");
+
+    let photoIndex = 0;
+
+    function createStars() {
+      for (let i = 0; i < 70; i++) {
+        const star = document.createElement("span");
+        star.className = "star";
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.top = `${Math.random() * 100}%`;
+        star.style.animationDuration = `${2 + Math.random() * 4}s`;
+        star.style.animationDelay = `${Math.random() * 4}s`;
+        stars.appendChild(star);
+      }
+    }
+
+    function burstHearts(count = 18) {
+      const hearts = ["💖", "💕", "✨", "🌸", "❤️"];
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement("span");
+        heart.className = "heart-float";
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = `${Math.random() * 100}%`;
+        heart.style.setProperty("--drift", `${Math.random() * 100 - 50}px`);
+        heart.style.animationDelay = `${Math.random() * 0.4}s`;
+        heartsLayer.appendChild(heart);
+        setTimeout(() => heart.remove(), 4200);
+      }
+    }
+
+    function renderDots() {
+      popupDots.innerHTML = "";
+      photos.forEach((_, index) => {
+        const dot = document.createElement("span");
+        dot.className = `dot ${index === photoIndex ? "active" : ""}`;
+        popupDots.appendChild(dot);
+      });
+    }
+
+    function renderPhoto() {
+      popupImage.src = photos[photoIndex].src;
+      popupCaption.textContent = photos[photoIndex].caption;
+      renderDots();
+    }
+
+    function showPopup() {
+      renderPhoto();
+      photoPopup.classList.add("show");
+    }
+
+    function closeAndShowEnding() {
+      photoPopup.classList.remove("show");
+      endingMessage.classList.add("show");
+      burstHearts(20);
+    }
+
+    unlockBtn.addEventListener("click", () => {
+      const value = passcodeInput.value.trim();
+
+      if (value !== PASSCODE) {
+        codeMessage.textContent = "Hmm… try again 😏";
+        passcodeInput.value = "";
+        lockWrap.classList.remove("glow", "open");
+        return;
+      }
+
+      codeMessage.textContent = "Unlocked... surprise ready 💖";
+      lockWrap.classList.add("glow");
+
+      setTimeout(() => {
+        lockWrap.classList.add("open");
+        burstHearts(16);
+      }, 300);
+
+      setTimeout(() => {
+        lockSection.style.display = "none";
+        showPopup();
+      }, 1200);
+    });
+
+    passcodeInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") unlockBtn.click();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      photoIndex = (photoIndex + 1) % photos.length;
+      renderPhoto();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      photoIndex = (photoIndex - 1 + photos.length) % photos.length;
+      renderPhoto();
+    });
+
+    doneBtn.addEventListener("click", closeAndShowEnding);
+    closePopup.addEventListener("click", closeAndShowEnding);
+
+    photoPopup.addEventListener("click", (event) => {
+      if (event.target === photoPopup) {
+        closeAndShowEnding();
+      }
+    });
+
+    createStars();
+  </script>
+</body>
+</html>
